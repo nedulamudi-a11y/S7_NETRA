@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Online Course Enrollment Management System</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f2f2;
+            padding: 20px;
+        }
+
+        .container {
+            background-color: white;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 800px;
+            margin: auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: darkblue;
+        }
+
+        select {
+            padding: 10px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid gray;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: lightblue;
+        }
+
+        .result {
+            background-color: #e6f2ff;
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Online Course Enrollment System</h1>
+
+    <h3>Select Department:</h3>
+
+    <select id="department" onchange="displayStudents()">
+        <option value="CSE">CSE</option>
+        <option value="IT">IT</option>
+    </select>
+
+    <div id="output"></div>
+
+</div>
+
+<script>
+
+    // (a) Array of Objects Creation
+
+    const enrollments = [
+        {
+            studentName: "Arun",
+            rollNumber: "101",
+            courseName: "JavaScript",
+            department: "CSE",
+            status: "Enrolled"
+        },
+        {
+            studentName: "Priya",
+            rollNumber: "102",
+            courseName: "React JS",
+            department: "CSE",
+            status: "Enrolled"
+        },
+        {
+            studentName: "Kumar",
+            rollNumber: "103",
+            courseName: "JavaScript",
+            department: "CSE",
+            status: "Pending"
+        },
+        {
+            studentName: "Divya",
+            rollNumber: "104",
+            courseName: "Python",
+            department: "IT",
+            status: "Enrolled"
+        },
+        {
+            studentName: "Ravi",
+            rollNumber: "105",
+            courseName: "Python",
+            department: "IT",
+            status: "Enrolled"
+        }
+    ];
+
+    // (b) Array Methods Implementation
+
+    function displayStudents() {
+
+        const dept = document.getElementById("department").value;
+
+        // filter() method
+        const filteredStudents = enrollments.filter(
+            student => student.department === dept
+        );
+
+        // map() method
+        const jsStudents = enrollments
+            .filter(student => student.courseName === "JavaScript")
+            .map(student => student.studentName);
+
+        // reduce() method
+        const totalEnrolled = enrollments.reduce(
+            (count, student) => {
+                if (student.courseName === "JavaScript" &&
+                    student.status === "Enrolled") {
+                    return count + 1;
+                }
+                return count;
+            }, 0
+        );
+
+        // (c) Dynamic Output Display
+
+        let table = `
+            <h3>Selected Department: ${dept}</h3>
+            <table>
+                <tr>
+                    <th>Name</th>
+                    <th>Roll Number</th>
+                    <th>Course</th>
+                    <th>Department</th>
+                    <th>Status</th>
+                </tr>
+        `;
+
+        filteredStudents.forEach(student => {
+            table += `
+                <tr>
+                    <td>${student.studentName}</td>
+                    <td>${student.rollNumber}</td>
+                    <td>${student.courseName}</td>
+                    <td>${student.department}</td>
+                    <td>${student.status}</td>
+                </tr>
+            `;
+        });
+
+        table += `</table>`;
+
+        document.getElementById("output").innerHTML = `
+            ${table}
+
+            <div class="result">
+                <p><b>Students:</b>
+                ${filteredStudents.map(s => s.studentName).join(", ")}</p>
+
+                <p><b>JavaScript Students:</b>
+                ${jsStudents.join(", ")}</p>
+
+                <p><b>Total Enrolled in JavaScript:</b>
+                ${totalEnrolled}</p>
+            </div>
+        `;
+    }
+
+    displayStudents();
+
+</script>
+
+</body>
+</html>
